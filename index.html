@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicios de JavaScript</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #7ee9e0;
+    }
+    h1 {
+      color: #333;
+    }
+    .ejercicio {
+      background: #cc6a6a;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-left: 4px solid #007acc;
+    }
+  </style>
+</head>
+<body>
+  <h1>Ejercicios basicos de JavaScript</h1>
+  <div id="resultado"></div>
+
+  
+  <script>
+    // 1. Variables personales
+    let nombre = "Joaquín Pareja Gutierrez", edad = 37, ciudad = "Oruro";
+    document.write(`<h2>1. Datos personales</h2>`);
+    document.write(`Nombre: ${nombre}<br>Edad: ${edad}<br>Ciudad: ${ciudad}<br><br>`);
+
+    // 2. Tipos de datos
+    let texto = "Hola", numero = 42, booleano = true, nulo = null, indefinido;
+    document.write(`<h2>2. Tipos de datos</h2>`);
+    document.write(`Texto: ${texto},<br> Número: ${numero},<br> Booleano: ${booleano}, <br>Nulo: ${nulo}, <br>Indefinido: ${indefinido}<br><br>`);
+
+    // 3. Conversión de tipos
+    let strNum = "123", num = Number(strNum), numStr = String(num);
+    document.write(`<h2>3. Conversión</h2>`);
+    document.write(`String a número: ${num}, <br>Número a string: ${numStr}<br><br>`);
+
+    // 4. Calculadora
+    let a = 20, b = 5;
+    document.write(`<h2>4. Calculadora</h2>`);
+    document.write(`Suma: ${a + b}, <br>Resta: ${a - b}, <br>Multiplicación: ${a * b},<br> División: ${a / b}<br><br>`);
+
+    // 5. Área de círculo
+    let radio = 7, area = Math.PI * radio ** 2;
+    document.write(`<h2>5. Área de círculo</h2>`);
+    document.write(`Radio: ${radio}, <br>Área: ${area.toFixed(2)}<br><br>`);
+
+    // 6. Par o impar
+    let numeroParImpar = 4;
+    document.write(`<h2>6. Par o impar</h2>`);
+    document.write(`${numeroParImpar % 2 === 0 ? "Par" : "Impar"}<br><br>`);
+
+    // 7. Positivo, negativo o cero
+    let x = -3;
+    document.write(`<h2>7. Signo del número</h2>`);
+    document.write(`${x > 0 ? "Positivo" : x < 0 ? "Negativo" : "Cero"}<br><br>`);
+
+    // 8. Mayor de edad
+    let edadPersona = 20;
+    document.write(`<h2>8. Mayor de edad</h2>`);
+    document.write(`${edadPersona >= 18 ? "Mayor de edad" : "Menor de edad"}<br><br>`);
+
+    // 9. Día de la semana
+    let dia = 3;
+    let dias = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+    document.write(`<h2>9. Día de la semana</h2>`);
+    document.write(`${dias[dia - 1]}<br><br>`);
+
+    // 10. Año bisiesto
+    let año = 2024;
+    let esBisiesto = (año % 4 === 0 && año % 100 !== 0) || (año % 400 === 0);
+    document.write(`<h2>10. Año bisiesto</h2>`);
+    document.write(`${esBisiesto ? "Sí es bisiesto" : "No es bisiesto"}<br><br>`);
+
+    // 11. Números del 1 al 10
+    document.write(`<h2>11. Números del 1 al 10</h2>`);
+    for (let i = 1; i <= 10; i++) document.write(`${i} `);
+    document.write(`<br><br>`);
+
+    // 12. Números pares del 0 al 20
+    document.write(`<h2>12. Números pares</h2>`);
+    for (let i = 0; i <= 20; i += 2) document.write(`${i} `);
+    document.write(`<br><br>`);
+
+    // 13. Tabla de multiplicar
+    let n = 5;
+    document.write(`<h2>13. Tabla del 5</h2>`);
+    for (let i = 1; i <= 10; i++) document.write(`${n} x ${i} = ${n * i}<br>`);
+    document.write(`<br>`);
+
+    // 14. Suma del 1 al 100
+    let suma = 0;
+    for (let i = 1; i <= 100; i++) suma += i;
+    document.write(`<h2>14. Suma del 1 al 100</h2>`);
+    document.write(`${suma}<br><br>`);
+
+    // 15. Triángulo de asteriscos
+    document.write(`<h2>15. Triángulo de asteriscos</h2>`);
+    for (let i = 1; i <= 5; i++) document.write(`${"*".repeat(i)}<br>`);
+    document.write(`<br>`);
+
+    // 16. Contar vocales
+    let palabra = "javascript";
+    let vocales = palabra.match(/[aeiou]/gi)?.length || 0;
+    document.write(`<h2>16. Vocales en 'javascript'</h2>`);
+    document.write(`${vocales}<br><br>`);
+
+    // 17. Invertir cadena
+    let cadena = "hola";
+    let invertida = cadena.split("").reverse().join("");
+    document.write(`<h2>17. Invertir 'hola'</h2>`);
+    document.write(`${invertida}<br><br>`);
+
+    // 18. Palíndromo
+    let palabraPalindromo = "oso";
+    let esPalindromo = palabraPalindromo === palabraPalindromo.split("").reverse().join("");
+    document.write(`<h2>18. ¿'oso' es palíndromo?</h2>`);
+    document.write(`${esPalindromo ? "Sí" : "No"}<br><br>`);
+
+    // 19. Capitalizar frase
+    let frase = "hola mundo";
+    let capitalizada = frase.split(" ").map(p => p[0].toUpperCase() + p.slice(1)).join(" ");
+    document.write(`<h2>19. Capitalizar</h2>`);
+    document.write(`${capitalizada}<br><br>`);
+
+    // 20. Contar palabras
+    let frasePalabras = "Esto es una frase";
+    let cantidadPalabras = frasePalabras.trim().split(/\s+/).length;
+    document.write(`<h2>20. Cantidad de palabras</h2>`);
+    document.write(`${cantidadPalabras}<br><br>`);
+
+    // 21. Mayor y menor en array
+    let numeros = [4, 8, 1, 9, 2];
+    let mayor = Math.max(...numeros), menor = Math.min(...numeros);
+    document.write(`<h2>21. Mayor y menor</h2>`);
+    document.write(`Mayor: ${mayor}, Menor: ${menor}<br><br>`);
+
+    // 22. Suma de array
+    let sumaArray = numeros.reduce((acc, val) => acc + val, 0);
+    document.write(`<h2>22. Suma del array</h2>`);
+    document.write(`${sumaArray}<br><br>`);
+
+    // 23. Doble de cada número
+    let doble = numeros.map(n => n * 2);
+    document.write(`<h2>23. Doble de cada número</h2>`);
+    document.write(`${doble.join(", ")}<br><br>`);
+
+    // 24. Eliminar duplicados
+    let arrayDuplicados = [1, 2, 2, 3, 4, 4];
+    let sinDuplicados = [...new Set(arrayDuplicados)];
+    document.write(`<h2>24. Sin duplicados</h2>`);
+    document.write(`${sinDuplicados.join(", ")}<br><br>`);
+
+    // 25. Ordenar array
+    let ordenado = [...numeros].sort((a, b) => a - b);
+    document.write(`<h2>25. Array ordenado</h2>`);
+    document.write(`${ordenado.join(", ")}<br><br>`);
+  </script>
+</body>
+</html>
